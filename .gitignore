@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.user.yml
+dbt/target/
+dbt/logs/
+logs/
+# Master data is confidential: never commit input, output or the warehouse
+data/*
+!data/inbox/
+data/inbox/*
+!data/inbox/.gitkeep

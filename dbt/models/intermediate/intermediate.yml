@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: int_country_aliases
+    description: Spelling to ISO country code. A spelling must point to one country.
+    columns:
+      - {name: alias_key, data_tests: [unique]}

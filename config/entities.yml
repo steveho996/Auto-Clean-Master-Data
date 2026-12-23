@@ -1,0 +1,51 @@
+# What the pipeline accepts. A file belongs to an entity when its name starts
+# with one of the prefixes. Headers are matched ignoring case, spaces and
+# punctuation; SAP field names work next to plain English ones.
+materials:
+  file_prefixes: [material, mara, sparepart, spare_part]
+  required: [material_number, description, base_uom]
+  columns:
+    material_number: [matnr, material, material_no, item_number, part_number]
+    description: [maktx, material_description, item_description]
+    material_type: [mtart, type]
+    material_group: [matkl, category]
+    base_uom: [meins, uom, unit, unit_of_measure, base_unit_of_measure]
+    gross_weight: [brgew]
+    net_weight: [ntgew]
+    weight_unit: [gewei]
+    manufacturer: [mfrnr, manufacturer_name, oem]
+    manufacturer_part_number: [mfrpn, mpn, oem_part_number]
+    country_of_origin: [herkl, origin, origin_country]
+
+vendors:
+  file_prefixes: [vendor, supplier, lfa1]
+  required: [vendor_number, name, country]
+  columns:
+    vendor_number: [lifnr, vendor, vendor_no, supplier_number, supplier_id]
+    name: [name1, vendor_name, supplier_name, company_name]
+    street: [stras, address, street_address]
+    postal_code: [pstlz, zip, zip_code, postcode]
+    city: [ort01, town]
+    country: [land1, country_code]
+    tax_id: [stceg, vat, vat_id, vat_number, vat_registration_no]
+    email: [smtp_addr, e_mail, email_address]
+    phone: [telf1, telephone, phone_number]
+    payment_terms: [zterm, terms]
+    currency: [waers, order_currency]
+
+customers:
+  file_prefixes: [customer, kna1]
+  required: [customer_number, name, country]
+  columns:
+    customer_number: [kunnr, customer, customer_no, customer_id]
+    name: [name1, customer_name, company_name]
+    street: [stras, address, street_address]
+    postal_code: [pstlz, zip, zip_code, postcode]
+    city: [ort01, town]
+    country: [land1, country_code]
+    tax_id: [stceg, vat, vat_id, vat_number, vat_registration_no]
+    email: [smtp_addr, e_mail, email_address]
+    phone: [telf1, telephone, phone_number]
+    payment_terms: [zterm, terms]
+    currency: [waers]
+    industry: [brsch, segment, industry_segment]

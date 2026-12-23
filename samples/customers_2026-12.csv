@@ -1,0 +1,7 @@
+Customer number,Customer name,Address,Zip,City,Country,VAT number,Email,Phone,Payment terms,Currency,Segment
+0000500001,Example Copper Mine S.A.,Av. Ejemplo 100,1240000,Antofagasta,Chile,76.123.456-K,Compras@Example.com,+56 55 212 3456,Net 60 days,USD,Mine
+500002,Sample Quarry Oy,Esimerkkitie 1,33100,Tampere,Suomi,1234567-8,info@example.org,040 123 4567,30 days,€,Quarry
+500003,Demo Uranium (Pty) Ltd,1 Sample Road,,Swakopmund,NA,,ops@example.net,+264 64 123 456,NET30,ZAR,Mining
+500004,Test Recycling Inc,1 Main St,75001,Dallas,USA,12-3456789,sales(at)example.com,(214) 555-0123,NET 75,US$,Scrap
+500005,,Rue Exemple 5,75001,Paris,FR,,,,,EUR,Aggregates
+500006,Nowhere Mining,Street 1,,Nowhere,Atlantis,,,,,EUR,Mining
