@@ -1,0 +1,82 @@
+version: 2
+models:
+- name: clean_materials
+  description: Latest valid version of each material.
+  columns:
+  - name: material_number
+    data_tests:
+    - unique
+    - not_null
+  - name: description
+    data_tests:
+    - not_null
+  - name: base_uom
+    data_tests:
+    - not_null
+  - name: country_of_origin
+    data_tests:
+    - &id001
+      relationships:
+        arguments:
+          to: ref('ref_countries')
+          field: iso2
+- name: clean_vendors
+  description: Latest valid version of each vendor.
+  columns:
+  - name: vendor_number
+    data_tests:
+    - unique
+    - not_null
+  - name: name
+    data_tests:
+    - not_null
+  - name: country
+    data_tests:
+    - not_null
+    - *id001
+- name: clean_customers
+  description: Latest valid version of each customer.
+  columns:
+  - name: customer_number
+    data_tests:
+    - unique
+    - not_null
+  - name: name
+    data_tests:
+    - not_null
+  - name: country
+    data_tests:
+    - not_null
+    - *id001
+- name: rejected_materials
+  description: Rows to correct and send again, as received.
+  columns:
+  - name: reasons
+    data_tests:
+    - not_null
+- name: rejected_vendors
+  description: Rows to correct and send again, as received.
+  columns:
+  - name: reasons
+    data_tests:
+    - not_null
+- name: rejected_customers
+  description: Rows to correct and send again, as received.
+  columns:
+  - name: reasons
+    data_tests:
+    - not_null
+- name: data_quality_issues
+  description: One row per broken rule on a current record.
+  columns:
+  - name: severity
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - error
+          - warning
+- name: possible_duplicates
+  description: Pairs of keys that may be the same item or company.
+- name: run_summary
+  description: Row counts per entity.

@@ -1,0 +1,18 @@
+name: autoclean
+version: "1.0.0"
+config-version: 2
+profile: autoclean
+flags:
+  send_anonymous_usage_stats: false
+models:
+  autoclean:
+    staging: {+materialized: view, +schema: staging}
+    intermediate: {+materialized: table, +schema: intermediate}
+    marts: {+materialized: table, +schema: marts}
+seeds:
+  autoclean:
+    +schema: reference
+    +column_types: {code: varchar, name: varchar, aliases: varchar, dial_code: varchar, iso2: varchar, iso3: varchar, tax_id_prefix: varchar, tax_id_regex: varchar, factor: double}
+vars:
+  # Name similarity (0-1) from which two partners in one country are flagged.
+  name_similarity: 0.93

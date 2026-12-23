@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    description: Files as received, all columns as text. Written by autoclean/ingest.py.
+    schema: raw
+    tables:
+      - name: ingested_files
+      - name: materials
+      - name: vendors
+      - name: customers
